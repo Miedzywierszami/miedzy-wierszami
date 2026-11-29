@@ -1,0 +1,63 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 44 28% 99%;
+    --foreground: 120 2% 17%;
+    --primary: 19 22% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 20% 90%;
+    --secondary-foreground: 36 5% 24%;
+    --accent: 18 23% 67%;
+    --accent-foreground: 120 2% 17%;
+    --border: 35 16% 88%;
+    --muted: 38 19% 95%;
+    --muted-foreground: 30 6% 49%;
+    /* Kolory komponentow (karty, dropdowny, dialogi) - musza byc zdefiniowane,
+       inaczej tla sa przezroczyste (bug w menu "Oferta") */
+    --card: 44 30% 98%;
+    --card-foreground: 120 2% 17%;
+    --popover: 44 30% 99%;
+    --popover-foreground: 120 2% 17%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --input: 35 16% 85%;
+    --ring: 19 22% 47%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#FDFBF7] text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.neumorphic {
+  box-shadow: 8px 8px 16px rgba(140, 106, 93, 0.1), -8px -8px 16px rgba(255, 255, 255, 0.9);
+}
+
+* {
+  scroll-behavior: smooth;
+}

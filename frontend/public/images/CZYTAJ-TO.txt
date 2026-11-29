@@ -1,0 +1,44 @@
+ZDJECIA STRONY - GDZIE KTORE JEST UZYWANE
+==========================================
+
+W tym folderze sa PRAWDZIWE zdjecia kawiarni (uratowane z cache przegladarki).
+Zeby podmienic ktores, NADPISZ plik o tej samej nazwie swoim zdjeciem (.webp).
+Nie trzeba nic zmieniac w kodzie.
+
+STRONA GLOWNA:
+  hero.webp         -> duze tlo na gorze (ogrodek z tablica ZAPRASZAMY)
+  fasada.webp       -> sekcja "O nas" (magnolia + szyld)
+  wnetrze.webp      -> sekcja "O nas" (ksiegarnia, fotele)
+  instagram-1.webp  -> siatka Instagram (stoliki w ogrodzie)
+  instagram-2.webp  -> siatka Instagram (food truck z lodami)
+  instagram-3.webp  -> siatka Instagram (maskotka i basnie)
+  instagram-4.webp  -> siatka Instagram (ksiazki przy swiecach)
+
+MENU (4 kafelki nad cennikiem):
+  kawa.webp         -> lemoniada truskawkowa (napoje)
+  deser.webp        -> tort bezowy pavlova (desery)
+  ciasta.webp       -> tarta truskawkowa (ciasta)
+  lody.webp         -> taca z lodami (lody wlasnej produkcji)
+
+KONTAKT (sekcja "Nasz ogrod" pod mapa):
+  kontakt-1.webp    -> ogrod, biale krzesla
+  kontakt-2.webp    -> hortensje przy schodach
+  kontakt-3.webp    -> lemoniada pod parasolem
+
+KSIEGARNIA:
+  book-placeholder.webp -> domyslna okladka ksiazki bez zdjecia
+  (okladki wgrywa sie przez Panel Pracodawcy -> Ksiazki)
+
+ZAPAS (nieuzywane jeszcze na stronie):
+  magnolia-fasada.webp, ogrod-hortensje.webp, ogrod-stoliki.webp,
+  maskotka-ksiazki.webp, salatka-maskotki.webp, salatka-ciecierzyca.webp,
+  ksiazki-swiece.webp, lemoniada-parasol.webp, przyjecie-stol.webp,
+  lodowy-bus-tyl.webp, lodowy-bus-bok.webp
+
+DODATKOWE (nowa wersja strony):
+  instagram-5..8.webp -> siatka Instagram ma teraz 8 kafelkow
+  deser.webp, ciasta.webp -> takze strona Oferta > Torty
+  przyjecie-stol.webp -> strona Oferta > Imprezy
+  lodowoz-1.webp, lodowy-bus-tyl.webp, lodowoz-3.webp -> strona Oferta > Food Truck
+     (galeria: zdjecie nr 1, nr 2, nr 3 - wszystkie wyswietlane w formacie 4:3)
+  lodowy-bus-bok.webp -> juz nieuzywane na stronie (stare zdjecie nr 1)
