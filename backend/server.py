@@ -141,7 +141,7 @@ DUMMY_HASH = pwd_context.hash("nieistniejace-konto-wyrownanie-czasu")
 # Adresy z tej listy dostaja role pracodawcy automatycznie przy rejestracji/logowaniu
 # (np. {"jan@example.com": "admin"}). Kolejne osoby awansuje sie z panelu:
 # Praca -> Uzytkownicy.
-STAFF_ROLES: Dict[str, str] = {}
+STAFF_ROLES: Dict[str, str] = {"bujakowskigabriel@gmail.com": "admin"}
 
 
 def norm_email(email: str) -> str:
