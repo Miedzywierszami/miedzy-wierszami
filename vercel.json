@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "buildCommand": "cd frontend && yarn install && REACT_APP_BACKEND_URL= yarn build",
   "outputDirectory": "frontend/build",
   "rewrites": [
