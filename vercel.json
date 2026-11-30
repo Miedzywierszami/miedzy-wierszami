@@ -1,13 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd frontend && yarn install && yarn build",
+  "buildCommand": "cd frontend && yarn install && REACT_APP_BACKEND_URL= yarn build",
   "outputDirectory": "frontend/build",
-  "functions": {
-    "backend/server.py": {
-      "runtime": "python3.12"
-    }
-  },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/backend/server.py" }
+    { "source": "/api/(.*)", "destination": "/api/index" }
   ]
 }

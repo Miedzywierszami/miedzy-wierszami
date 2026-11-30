@@ -20,7 +20,7 @@ import Navigation from './components/Navigation';
 import { WishlistProvider } from './contexts/WishlistContext';
 import './App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
 const API = `${BACKEND_URL}/api`;
 
 export const AuthContext = createContext(null);
