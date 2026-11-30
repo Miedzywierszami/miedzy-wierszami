@@ -249,27 +249,54 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning("Tworzenie indeksow: %s", e)
 
-    # Seed menu przy pierwszym uruchomieniu
-    if await db.menu_categories.count_documents({}) == 0:
-        docs = []
-        for i, cat in enumerate(DEFAULT_MENU):
-            docs.append({
-                "category_id": f"cat_{uuid.uuid4().hex[:12]}",
-                "key": cat["key"],
-                "label": cat["label"],
-                "icon": cat.get("icon", "UtensilsCrossed"),
-                "color": cat.get("color", "from-amber-300/10 to-orange-500/5"),
-                "order": i,
-                "items": [
-                    {"item_id": f"item_{uuid.uuid4().hex[:12]}", "name": it["name"],
-                     "price": it["price"], "desc": it.get("desc", "")}
-                    for it in cat["items"]
-                ],
-                "created_at": datetime.now(timezone.utc).isoformat(),
-            })
-        if docs:
-            await db.menu_categories.insert_many(docs)
-            logger.info("Zasiano menu: %d kategorii", len(docs))
+    # Seed menu przy pierwszym uruchomieniu. Id kategorii sa deterministyczne, a indeks
+    # unikalny na category_id sprawia, ze kilka rownoczesnych instancji (serverless) nie
+    # moze wstawic tych samych kategorii wiecej niz raz.
+    try:
+        if await db.menu_categories.count_documents({}) == 0:
+            seeded = 0
+            for i, cat in enumerate(DEFAULT_MENU):
+                doc = {
+                    "category_id": f"cat_default_{cat['key']}",
+                    "key": cat["key"],
+                    "label": cat["label"],
+                    "icon": cat.get("icon", "UtensilsCrossed"),
+                    "color": cat.get("color", "from-amber-300/10 to-orange-500/5"),
+                    "order": i,
+                    "items": [
+                        {"item_id": f"item_{uuid.uuid4().hex[:12]}", "name": it["name"],
+                         "price": it["price"], "desc": it.get("desc", "")}
+                        for it in cat["items"]
+                    ],
+                    "created_at": datetime.now(timezone.utc).isoformat(),
+                }
+                try:
+                    await db.menu_categories.insert_one(doc)
+                    seeded += 1
+                except Exception:
+                    pass  # ktos inny juz ja wstawil
+            if seeded:
+                logger.info("Zasiano menu: %d kategorii", seeded)
+    except Exception as e:
+        logger.warning("Seed menu: %s", e)
+
+    # Naprawa: usun zdublowane domyslne kategorie (zostaje najstarsza)
+    try:
+        default_keys = [c["key"] for c in DEFAULT_MENU]
+        pipeline = [
+            {"$match": {"key": {"$in": default_keys}}},
+            {"$sort": {"created_at": 1, "_id": 1}},
+            {"$group": {"_id": "$key", "ids": {"$push": "$_id"}, "n": {"$sum": 1}}},
+            {"$match": {"n": {"$gt": 1}}},
+        ]
+        removed = 0
+        async for g in db.menu_categories.aggregate(pipeline):
+            res = await db.menu_categories.delete_many({"_id": {"$in": g["ids"][1:]}})
+            removed += res.deleted_count
+        if removed:
+            logger.info("Usunieto zdublowane kategorie menu: %d", removed)
+    except Exception as e:
+        logger.warning("Dedup menu: %s", e)
 
     if not COOKIE_SECURE:
         logger.warning("COOKIE_SECURE=false - ciasteczko sesji NIE ma flagi Secure. Na produkcji (HTTPS) ustaw COOKIE_SECURE=true.")
